@@ -7,7 +7,7 @@
 #SBATCH --time=08:00:00
 #SBATCH --output=logs/%x_%j.out
 #
-# COVERT stage-2 decoder pretrain — RUNS IN THE COVERT-OWNED FORK, never the HCCNet deposit.
+# COVERT stage-2 decoder pretrain: RUNS IN THE COVERT-OWNED FORK, never the HCCNet deposit.
 # Label-free SSL (sequence-order); excludes the held-out test patients via the controlled split.
 # Reads/writes COVERT results dir; loads the SSL backbone seeded there.
 #   Usage (submit from ~/projects/covert/hccnet_pipeline): sbatch stage2_decoder_covert.slurm [GROUP]  (dwi|t1iop)

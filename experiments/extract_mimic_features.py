@@ -31,9 +31,7 @@ import pandas as pd
 
 # --- paths (cluster ~/data; env-overridable) -------------------------------------------------
 _ZIP_NAME = 'mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0.zip'
-_ZIP_CANDS = [os.path.expanduser(p) for p in (f'~/data/{_ZIP_NAME}', f'~/data/archive/{_ZIP_NAME}')]
-ECG_ZIP = os.environ.get('COVERT_MIMIC_ECG_ZIP',
-                         next((p for p in _ZIP_CANDS if os.path.exists(p)), _ZIP_CANDS[0]))
+ECG_ZIP = os.environ.get('COVERT_MIMIC_ECG_ZIP', os.path.expanduser(f'~/data/mimic-ecg/{_ZIP_NAME}'))
 ECG_META = os.environ.get('COVERT_MIMIC_ECG_META', os.path.expanduser('~/data/mimic-ecg'))      # record_list.csv
 WAVE_CACHE = os.path.join(ECG_META, 'files')
 HOSP = os.environ.get('COVERT_MIMIC_HOSP', os.path.expanduser('~/data/mimic-iv/hosp'))            # *.csv.gz (chain wrote here)

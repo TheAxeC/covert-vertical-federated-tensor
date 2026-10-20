@@ -7,7 +7,7 @@
 #SBATCH --time=06:00:00
 #SBATCH --output=logs/%x_%j.out
 #
-# COVERT stage-3 finetune — RUNS IN THE COVERT-OWNED FORK, never the HCCNet deposit.
+# COVERT stage-3 finetune: RUNS IN THE COVERT-OWNED FORK, never the HCCNet deposit.
 # Supervised finetune on the incident-12mo outcome, ONE backbone per CV fold using the
 # CONTROLLED saved split (num_seeds patched to 1 in paper_config -> 5 runs = folds 0..4).
 # Outputs weights_fold{0..4}_<tag>_ft.pth under the COVERT results dir (leak-free: fold k trained
