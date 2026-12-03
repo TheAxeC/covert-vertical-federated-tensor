@@ -59,6 +59,6 @@ Every loader (`data_{hcc,mimic,synth}.py`) returns a row-aligned cohort:
 ```python
 dict(parties=[X_p, ...], party_names=[...], y=(n,), groups=(n,), name=str)
 ```
-Each party array is `(n, d1, d2)` for a genuinely multiway party (e.g. ECG: patient x lead x time-feature) or `(n, d)` for a tabular party (passed as `(n, d, 1)`, a linear party). Datasets are free / public under credentialed access (MIMIC-IV-ECG and MIMIC-IV via PhysioNet; the HCC cohort is governed by the hosting centre); no raw data is redistributed. The full proofs of the privacy and convergence guarantees are in the companion theory paper.
+Each party array is `(n, d1, d2)` for a genuinely multiway party (e.g. ECG: patient x lead x time-feature) or `(n, d)` for a tabular party (passed as `(n, d, 1)`, a linear party). Datasets are free / public (MIMIC-IV-ECG open access and MIMIC-IV under credentialed access, both via PhysioNet; the HCC cohort is governed by the hosting centre); no raw data is redistributed. The full proofs of the privacy and convergence guarantees are in the companion theory paper.
 
 License: MIT (`LICENSE`).
