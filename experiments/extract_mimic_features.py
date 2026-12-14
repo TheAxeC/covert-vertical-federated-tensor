@@ -16,7 +16,7 @@ overlap. Cohort = one INDEX ECG (earliest) per subject that has ECG + labs + vit
 ECG access is a self-contained vendored copy of afnet/core/data.py's lazy zip reader (we do NOT import or
 edit the afnet project). Paths default to the cluster ~/data locations; override via env.
 
-Run from the package root ~/projects/covert:
+Run from the package root (code/):
     python -m experiments.extract_mimic_features                 # full (needs hosp files)
     python -m experiments.extract_mimic_features --ecg-smoke --limit 8   # ECG party only, testable now
 """

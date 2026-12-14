@@ -11,9 +11,8 @@
 # This is the FIRST stage: label-free self-supervised pretrain (32000 steps, effective batch 128,
 # seq-len 8, all set by --paper) that produces the SSL backbone stage2 consumes. 4-GPU DDP (~7 h);
 # for the 1-GPU path (~27 h) submit with:
-#   sbatch --gres=gpu:1 --cpus-per-task=8 --export=ALL,NGPU=1 stage1_ssl_covert.slurm [GROUP]
-#   Usage (submit from ~/projects/covert/hccnet_pipeline): sbatch stage1_ssl_covert.slurm [GROUP]  (dwi|t1iop)
-#   Canonical copy: covert-applied/code/hpc/ (rsync/scp to the fork before submitting).
+#   sbatch --gres=gpu:1 --cpus-per-task=8 --export=ALL,NGPU=1 hpc/stage1_ssl_covert.slurm [GROUP]   (from code/)
+#   Usage (submit from code/, as run_all.sh does): sbatch hpc/stage1_ssl_covert.slurm [GROUP]  (dwi|t1iop)
 GROUP="${1:-dwi}"; ARCH="femto"
 case "$GROUP" in
   dwi)   MODLIST="DWI_b0 DWI_b150 DWI_b400 DWI_b800" ;;
@@ -21,11 +20,10 @@ case "$GROUP" in
   *) echo "unknown GROUP '$GROUP' (use dwi|t1iop)"; exit 1 ;;
 esac
 TAG="${GROUP}_${ARCH}_paper"
-FORK=$HOME/projects/covert/hccnet_pipeline
-RESULTS=$HOME/projects/covert/results
-source /etc/profile.d/modules.sh 2>/dev/null   # some compute nodes don't init the module system in batch shells; make `module` available before load
-module load anaconda3/2024.02
-source activate $HOME/envs/hccnet
+CODE="$SLURM_SUBMIT_DIR"                 # the code/ folder the job was submitted from
+FORK=$CODE/hccnet_pipeline              # the COVERT-owned fork of the HCCNet pipeline
+RESULTS=$CODE/results
+source "$CODE/hpc/env_stage.sh"         # the hccnet conda env on node-local scratch; torchrun from its bin/
 cd $FORK
 export OMP_NUM_THREADS=8
 export PYTHONUNBUFFERED=1

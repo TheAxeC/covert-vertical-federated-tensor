@@ -18,7 +18,7 @@ EXPECTED FEATURE FILE  (config.HCC_FEATURES, an .npz) with arrays:
     y        : (N,)        int     # incident-HCC label at the chosen horizon
     groups   : (N,)        int/str # patient id PT_xxx (grouped split; studies of one patient stay together)
 
-HOW TO PRODUCE IT (run inside ~/projects/hccnet on the HPC, where the data lives):
+HOW TO PRODUCE IT (run on the HPC, where the data lives, with the HCCNet pipeline code importable):
     1. Load the pretrained DINO backbone (HCCNet stage1); it supports multi-channel modalities.
     2. For each labelled study, embed each volume in config.HCC_SEQUENCES -> a feature vector;
        stack the 4 DWI -> dwi (4,F) and the 4 T1W/T2W -> anat (4,F). Standardize per (volume,feature).

@@ -13,7 +13,7 @@ Output npz (consumed by core/data_hcc.py):  dwi (N,384), anat (N,384), y (N,), g
   split (N,)  # fold index 0..K-1 for dev (OOF), -1 for held-out test
 Raw embeddings (no global standardization) - downstream standardizes within CV folds.
 
-Run from the package root ~/projects/covert:
+Run from the package root (code/):
     python -m experiments.extract_hcc_embeddings_ft --device cpu
 """
 import os
@@ -28,7 +28,7 @@ import torch
 
 from core import config
 
-HCCNET_ROOT = os.environ.get('HCCNET_CODE', os.path.expanduser('~/projects/covert/hccnet_pipeline'))
+HCCNET_ROOT = os.environ.get('HCCNET_CODE', os.path.join(config._REPO, 'hccnet_pipeline'))
 if HCCNET_ROOT not in sys.path:
     sys.path.append(HCCNET_ROOT)
 
@@ -40,7 +40,7 @@ ALL_VOLS = VOLS['dwi'] + VOLS['anat']
 # COVERT party name -> HCCNet training group/tag (the anat party is trained as the 't1iop' group)
 PARTY_TAG = {'dwi': 'dwi', 'anat': 't1iop'}
 EMB_DIM = 384
-WEIGHTS_DIR = os.path.expanduser('~/projects/covert/results/model_weights')
+WEIGHTS_DIR = os.path.join(config._REPO, 'results', 'model_weights')   # where the stage jobs write (--results-dir code/results)
 
 
 def _pid(raw):
@@ -80,9 +80,8 @@ def embed(study_dir, group, transform, backbones, device):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--split', default=os.path.expanduser('~/projects/covert/splits/hcc_split_h12_seed1234.json'))
-    ap.add_argument('--out', default=os.environ.get('COVERT_HCC_FEATURES',
-                                                    os.path.expanduser('~/projects/covert/hcc_embeddings.npz')))
+    ap.add_argument('--split', default=os.path.join(config._REPO, 'splits', 'hcc_split_h12_seed1234.json'))
+    ap.add_argument('--out', default=config.HCC_FEATURES)
     ap.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     ap.add_argument('--limit', type=int, default=0)
     args = ap.parse_args()

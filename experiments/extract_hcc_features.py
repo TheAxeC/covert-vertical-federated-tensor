@@ -18,9 +18,8 @@ Design (decided 2026-06-18):
 Sample unit = a labelled imaging study with ALL 8 volumes present; groups = patient id (PT_xxx).
 Output: np.savez(config.HCC_FEATURES, dwi, anat, y, groups, feat_names, vols_dwi, vols_anat).
 
-Run (cluster, hccnet conda env):
-    module load anaconda3/2024.02 && source activate ~/envs/hccnet
-    COVERT_HCC_FEATURES=~/projects/covert/hcc_features.npz python extract_hcc_features.py [--workers 8]
+Run inside a SLURM job, in the packed environment of hpc/env_stage.sh (which sets PY):
+    COVERT_HCC_FEATURES=<code/>hcc_features.npz "$PY" extract_hcc_features.py [--workers 8]
 """
 import os, csv, argparse, warnings
 import numpy as np

@@ -12,8 +12,7 @@
 # CONTROLLED saved split (num_seeds patched to 1 in paper_config -> 5 runs = folds 0..4).
 # Outputs weights_fold{0..4}_<tag>_ft.pth under the COVERT results dir (leak-free: fold k trained
 # only on the split's fold-k train patients).
-#   Usage (submit from ~/projects/covert/hccnet_pipeline): sbatch stage3_finetune_covert.slurm [GROUP]  (dwi|t1iop)
-#   Canonical copy: covert-applied/code/hpc/.
+#   Usage (submit from code/, as run_all.sh does): sbatch hpc/stage3_finetune_covert.slurm [GROUP]  (dwi|t1iop)
 GROUP="${1:-dwi}"; ARCH="femto"
 case "$GROUP" in
   dwi)   MODLIST="DWI_b0 DWI_b150 DWI_b400 DWI_b800" ;;
@@ -21,13 +20,12 @@ case "$GROUP" in
   *) echo "unknown GROUP '$GROUP' (use dwi|t1iop)"; exit 1 ;;
 esac
 TAG="${GROUP}_${ARCH}_paper"
-FORK=$HOME/projects/covert/hccnet_pipeline
-RESULTS=$HOME/projects/covert/results
-export COVERT_SPLIT_FILE=$HOME/projects/covert/splits/hcc_split_h12_seed1234.json
+CODE="$SLURM_SUBMIT_DIR"                 # the code/ folder the job was submitted from
+FORK=$CODE/hccnet_pipeline              # the COVERT-owned fork of the HCCNet pipeline
+RESULTS=$CODE/results
+export COVERT_SPLIT_FILE=$CODE/splits/hcc_split_h12_seed1234.json
 export COVERT_LABEL_FILE=labels_12months.csv     # the incident-12mo outcome (COVERT's task)
-source /etc/profile.d/modules.sh 2>/dev/null   # some compute nodes do not init the module system in batch shells; make `module` available
-module load anaconda3/2024.02
-source activate $HOME/envs/hccnet
+source "$CODE/hpc/env_stage.sh"         # the hccnet conda env on node-local scratch; torchrun from its bin/
 cd $FORK
 export OMP_NUM_THREADS=8
 export PYTHONUNBUFFERED=1

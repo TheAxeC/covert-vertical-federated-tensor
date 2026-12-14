@@ -19,7 +19,7 @@ HCC_DATA_DIR = os.environ.get('HCCNET_DATA_DIR', '/deepstore/datasets/bms/hcc_st
 # (e.g. HCCNet pretrained-backbone embeddings) + a clinical table. Produce with HCCNet's
 # backbone (see data_hcc.py header); point this at the resulting .npz.
 HCC_FEATURES = os.environ.get('COVERT_HCC_FEATURES',
-                              os.path.expanduser('~/projects/covert/hcc_embeddings.npz'))
+                              os.path.join(_REPO, 'hcc_embeddings.npz'))
 
 MIMIC_DATA_DIR = os.environ.get('COVERT_MIMIC_DIR', '/deepstore/datasets/mimic-iv-ecg')
 MIMIC_FEATURES = os.environ.get('COVERT_MIMIC_FEATURES',

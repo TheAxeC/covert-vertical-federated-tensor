@@ -5,7 +5,7 @@ persisted; see RESULTS.md). Splitting at the PATIENT level (not study) means sta
 `load_data` patch) and OOF embedding extraction assign every study to test/fold by `patient_id` from
 THIS file, so the partition is identical and leak-free by construction.
 
-Writes  ~/projects/covert/splits/hcc_split_h<H>_seed<seed>.json:
+Writes  code/splits/hcc_split_h<H>_seed<seed>.json:
     { meta: {...}, test_pids: [...], folds: [ {train_pids:[...], val_pids:[...]}, ... ] }
 
 Leak-free protocol it enables: for CV fold k, finetune a backbone on `folds[k].train_pids`, then embed
@@ -30,7 +30,7 @@ def main():
     ap.add_argument('--seed', type=int, default=1234)
     ap.add_argument('--k-folds', type=int, default=5)
     ap.add_argument('--test-frac', type=float, default=0.25)
-    ap.add_argument('--out-dir', default=os.path.expanduser('~/projects/covert/splits'))
+    ap.add_argument('--out-dir', default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'splits'))   # code/splits
     a = ap.parse_args()
 
     lab = os.path.join(a.data_dir, 'labels', f'labels_{a.horizon}months.csv')

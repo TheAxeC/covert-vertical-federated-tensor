@@ -10,8 +10,7 @@
 # COVERT stage-2 decoder pretrain: RUNS IN THE COVERT-OWNED FORK, never the HCCNet deposit.
 # Label-free SSL (sequence-order); excludes the held-out test patients via the controlled split.
 # Reads/writes COVERT results dir; loads the SSL backbone seeded there.
-#   Usage (submit from ~/projects/covert/hccnet_pipeline): sbatch stage2_decoder_covert.slurm [GROUP]  (dwi|t1iop)
-#   Canonical copy: covert-applied/code/hpc/ (rsync/scp to the fork before submitting).
+#   Usage (submit from code/, as run_all.sh does): sbatch hpc/stage2_decoder_covert.slurm [GROUP]  (dwi|t1iop)
 GROUP="${1:-dwi}"; ARCH="femto"
 case "$GROUP" in
   dwi)   MODLIST="DWI_b0 DWI_b150 DWI_b400 DWI_b800" ;;
@@ -19,13 +18,12 @@ case "$GROUP" in
   *) echo "unknown GROUP '$GROUP' (use dwi|t1iop)"; exit 1 ;;
 esac
 TAG="${GROUP}_${ARCH}_paper"
-FORK=$HOME/projects/covert/hccnet_pipeline
-RESULTS=$HOME/projects/covert/results
-export COVERT_SPLIT_FILE=$HOME/projects/covert/splits/hcc_split_h12_seed1234.json
+CODE="$SLURM_SUBMIT_DIR"                 # the code/ folder the job was submitted from
+FORK=$CODE/hccnet_pipeline              # the COVERT-owned fork of the HCCNet pipeline
+RESULTS=$CODE/results
+export COVERT_SPLIT_FILE=$CODE/splits/hcc_split_h12_seed1234.json
 export COVERT_LABEL_FILE=labels_12months.csv     # (pretrain phase uses lirads.csv; harmless here)
-source /etc/profile.d/modules.sh 2>/dev/null   # some compute nodes do not init the module system in batch shells; make `module` available
-module load anaconda3/2024.02
-source activate $HOME/envs/hccnet
+source "$CODE/hpc/env_stage.sh"         # the hccnet conda env on node-local scratch; torchrun from its bin/
 cd $FORK
 export OMP_NUM_THREADS=8
 export PYTHONUNBUFFERED=1

@@ -21,7 +21,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score, average_precision_score
 
 PATH = sys.argv[1] if len(sys.argv) > 1 else os.environ.get(
-    'COVERT_HCC_FEATURES', os.path.expanduser('~/projects/covert/hcc_embeddings_dwi.npz'))
+    'COVERT_HCC_FEATURES', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'hcc_embeddings_dwi.npz'))
 N_SPLITS, SEED = 5, 0
 
 z = np.load(PATH, allow_pickle=True)
